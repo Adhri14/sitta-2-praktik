@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITTA - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="wrapper-login">
+            <div class="login-form">
+                <img src="assets/logo-ut.png" class="logo-ut-login" alt="Logo UT">
+                <h1 class="title-login">Login</h1>
+                <p class="desc-login">Selamat Datang di SITTA Universitas Terbuka</p>
+
+                <div class="alert"></div>
+
+                <div class="box-input">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Masukkan email" v-model="email">
+                    <span class="error-message" id="errorEmail"></span>
+                </div>
+                <div class="box-input">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" v-model="password">
+                    <span class="error-message" id="errorPassword"></span>
+                </div>
+
+                <button type="button" onclick="handleLogin()">Login</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
