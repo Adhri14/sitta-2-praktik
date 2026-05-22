@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="wrapper">
+    <div id="app" class="wrapper">
         <!-- Sidebar -->
         <aside class="sidebar">
             <img src="assets/logo-ut.png" alt="Logo UT">
@@ -16,7 +16,7 @@
                 <ul class="sidebar-menu">
                     <li class="sidebar-menu-item">
                         <i data-feather="home"></i>
-                        <a href="dashboard.html">Dashboard</a>
+                        <a href="index.html">Dashboard</a>
                     </li>
                     <li class="sidebar-menu-item">
                         <i data-feather="book-open"></i>
@@ -40,28 +40,118 @@
         <div class="main">
             <header class="header">
                 <h4>Tracking Pengiriman</h4>
-                <button type="button" onclick="logout()">
-                    Logout
-                </button>
             </header>
             <main>
                 <div class="container">
                     <h1 id="greating"></h1>
-                    <div class="input-group">
-                        <div class="input-base">
-                            <i data-feather="search"></i>
-                            <input type="text" placeholder="Tracking Pengiriman Barang" id="search">
+                    <div class="wrapper-track">
+                        <div class="input-group">
+                            <div class="input-base">
+                                <i data-feather="search"></i>
+                                <input type="text" placeholder="Tracking Pengiriman Barang" v-model="kode">
+                            </div>
+                            <button type="button" @:click="searchTracking()">Cari</button>
                         </div>
-                        <button type="button" onclick="searchTrackingData()">Cari</button>
+                        <button type="button" class="add-tracking" @:click="openModal()">
+                            Tambah Tracking
+                        </button>
                     </div>
-                    <div class="tracking-card"></div>
+                    <div class="tracking-card" v-if="showTracking">
+                        <div class="tracking-header">
+                            <h3>Nomor DO:{{ track?.nomorDO || '' }}</h3>
+                            <span class="status">{{track?.status || ''}}</span>
+                        </div>
+                        <div class="tracking-info">
+                            <div class="info-item">
+                                <i data-feather="user"></i>
+                                <span>{{track?.nama || ''}}</span>
+                            </div>
+                            <div class="info-item">
+                                <i data-feather="truck"></i>
+                                <span>{{track?.ekspedisi || ''}}</span>
+                            </div>
+                            <div class="info-item">
+                                <i data-feather="calendar"></i>
+                                <span>{{track?.tanggalKirim || ''}}</span>
+                            </div>
+                            <div class="info-item">
+                                <i data-feather="package"></i>
+                                <span>{{track?.paket || ''}}</span>
+                            </div>
+                            <div class="info-item">
+                                <i data-feather="credit-card"></i>
+                                <span>{{track?.total || 0}}</span>
+                            </div>
+                        </div><div class="timeline">
+                        <div class="timeline-item" v-for="(item, index) in track?.perjalanan || []" :key="index">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <span class="time">{{ item.waktu }}</span>
+                                    <p class="desc">{{ item.keterangan }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </main>
+        </div>
+        <div class="modal-overlay" v-show="showModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Tambah Bahan Ajar</h3>
+                    <button class="close-btn" @:click="closeModal()">X</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nama</label>
+                        <input type="text" :disabled="isEdit" v-model="form.nama">
+                    </div>
+                    <div class="form-group">
+                        <label>NIM</label>
+                        <input type="text" v-model="form.nim">
+                    </div>
+                    <div class="form-group">
+                        <label>Ekspedisi</label>
+                        <select v-model="form.ekspedisi">
+                            <option value="">Pilih Ekspedisi</option>
+                            <option v-for="(item, index) in pengirimanList" :key="item.kode" :value="item.kode">{{ item.nama }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Paket</label>
+                        <select v-model="form.paket" @:change="getBahanAjar(form.paket)">
+                            <option value="">Pilih Paket</option>
+                            <option v-for="(item, index) in paket" :key="item.kode" :value="item.kode">{{ item.nama }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group" v-if="showBahanAjar">
+                        <label>Bahan Ajar</label>
+                        <select v-model="form.bahanAjar">
+                            <option value="">Pilih Bahan Ajar</option>
+                            <option v-for="(item, index) in bahanAjar" :key="index" :value="item">{{ item }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Kirim</label>
+                        <input type="datetime-local" v-model="form.tanggalKirim">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn-cancel" @:click="closeModal()">Batal</button>
+                    <button class="btn-save" @:click="saveData()">Simpan</button>
+                </div>
+            </div>
         </div>
     </div>
     <script src="https://unpkg.com/feather-icons"></script>
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <script src="js/data.js"></script>
-    <script src="js/script.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="js/tracking-app.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            feather.replace();
+        })
+    </script>
 </body>
 </html>

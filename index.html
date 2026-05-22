@@ -7,33 +7,87 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="wrapper-login">
-            <div class="login-form">
-                <img src="assets/logo-ut.png" class="logo-ut-login" alt="Logo UT">
-                <h1 class="title-login">Login</h1>
-                <p class="desc-login">Selamat Datang di SITTA Universitas Terbuka</p>
-
-                <div class="alert"></div>
-
-                <div class="box-input">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="Masukkan email" v-model="email">
-                    <span class="error-message" id="errorEmail"></span>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <img src="assets/logo-ut.png" alt="Logo UT">
+            <nav class="sidebar-nav">
+                <h4 class="sidebar-menu-title">MENU</h4>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-menu-item">
+                        <i data-feather="home"></i>
+                        <a href="index.html">Dashboard</a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <i data-feather="book-open"></i>
+                        <a href="stok.html">Informasi Bahan Ajar</a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <i data-feather="truck"></i>
+                        <a href="tracking.html">Tracking Pengiriman</a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <i data-feather="bar-chart-2"></i>
+                        <a href="#">Laporan</a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <i data-feather="clock"></i>
+                        <a href="#">Histori Transaksi</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        <div class="main">
+            <header class="header">
+                <h4>Dashboard</h4>
+            </header>
+            <main>
+                <div class="container">
+                    <h1 id="greating"></h1>
+                    <div class="menu-grid">
+                        <a href="stok.html" class="card">
+                            <div class="icon-box">
+                                <i data-feather="book-open"></i>
+                            </div>
+                            <h3 class="title">
+                                Informasi Bahan Ajar
+                            </h3>
+                        </a>
+                        <a href="tracking.html" class="card">
+                            <div class="icon-box">
+                                <i data-feather="truck"></i>
+                            </div>
+                            <h3 class="title">
+                                Tracking Pengiriman
+                            </h3>
+                        </a>
+                        <a href="#" class="card">
+                            <div class="icon-box">
+                                <i data-feather="bar-chart-2"></i>
+                            </div>
+                            <h3 class="title">
+                                Laporan
+                            </h3>
+                        </a>
+                        <a href="#" class="card">
+                            <div class="icon-box">
+                                <i data-feather="clock"></i>
+                            </div>
+                            <h3 class="title">
+                                Histori Transaksi
+                            </h3>
+                        </a>
+                    </div>
                 </div>
-                <div class="box-input">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" placeholder="Masukkan password" v-model="password">
-                    <span class="error-message" id="errorPassword"></span>
-                </div>
-
-                <button type="button" onclick="handleLogin()">Login</button>
-            </div>
+            </main>
         </div>
     </div>
     <script src="https://unpkg.com/feather-icons"></script>
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <script src="js/data.js"></script>
-    <script src="js/script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            feather.replace();
+        })
+    </script>
 </body>
 </html>
